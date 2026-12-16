@@ -1,0 +1,54 @@
+{
+  "version": "4.1.0",
+  "title": "Dual Independent Blind-Critic Bounded Self-Calibration Engine (Max 5 Rounds)",
+  "iron_laws": [
+    "MAX_5_ROUNDS_CAP: Run at most 5 autonomous calibration rounds per style-transfer job. Stop early if Dual Independent Blind Critics confirm 100% PASS; otherwise lock the highest-scoring BEST_OF_5 candidate at Round 5 and deliver with side-by-side proof.",
+    "OBJECTIVE_CHECKLIST_RUBRIC: Score candidates using 10 concrete objective criteria (10 pts each = 100%) to prevent adversarial pendulum bias where fresh blind critics oscillate endlessly on subjective extremes.",
+    "DUAL_SEQUENTIAL_BLIND_CRITICS: Final delivery MUST be independently verified by TWO separate, zero-context, zero-history reviewer subagents sequentially (Independent Critic A -> Independent Critic B). Neither critic receives conversation history, prompt text, Style JSON, round number, or the other critic's verdict—ONLY the Original Reference Image path, the Generated Candidate Image path, and the target industry name.",
+    "ANTI_OSCILLATION_GUARD: Never invert a previously locked structural parameter back and forth across consecutive rounds. If a binary preference flips twice, lock the higher-scoring setting.",
+    "FLEXIBLE_FORM_ADAPTATION: During rounds 1-5, flexibly redesign or swap icon subjects within the target industry whenever a shape fights the reference style's silhouette, perspective, or simplification density."
+  ],
+  "pass_policy": {
+    "pass_threshold_score": 100,
+    "max_autonomous_rounds": 5,
+    "on_max_rounds_reached": "select_highest_scoring_best_of_5_and_verify_with_critic_b",
+    "require_sequential_dual_independent_blind_approval": true,
+    "anti_oscillation_guard": true,
+    "flexible_form_adaptation": true
+  },
+  "objective_10_item_rubric": [
+    { "id": "C01_zero_object_leakage", "points": 10, "check": "0% reuse of source-domain objects or unmistakable source-domain background clichés from the reference image." },
+    { "id": "C02_layout_count_and_label_parity", "points": 10, "check": "EXACT match to reference grid layout (rows x cols), total icon count (N), aspect ratio, clean pure background, AND label typography layout (when reference has labels, show 100% NEW target-industry function titles matching each new icon's meaning—0% copied reference wording—with matching font style/spacing and 0% garbled characters; label-free if reference has none)." },
+    { "id": "C03_structural_anatomy_fit", "points": 10, "check": "Spatial skeleton, container rhythm, and visual fill ratio harmonize with the reference set." },
+    { "id": "C04_bottom_baseline_grounding", "points": 10, "check": "Consistent horizontal bottom alignment and natural contact grounding across all icons." },
+    { "id": "C05_rendering_paradigm_unity", "points": 10, "check": "Exact match to reference rendering medium (e.g. matte airbrushed 2.5D vs flat vs 3D) with zero cross-icon style split." },
+    { "id": "C06_perspective_and_extrusion", "points": 10, "check": "Unified projection angle and 2.5D thickness matching the reference (zero conflicting 45-deg tilt)." },
+    { "id": "C07_lighting_and_shadow_craft", "points": 10, "check": "Matched light direction, highlight softness, and clean hue-shifted AO shadows." },
+    { "id": "C08_color_luminance_and_saturation", "points": 10, "check": "Matched brightness, pastel/vivid saturation balance, and dark-accent weight." },
+    { "id": "C09_simplification_density_48px", "points": 10, "check": "Icon detail density stays bold, chunky, and crisp at 48x48px mobile King Kong scale." },
+    { "id": "C10_commercial_set_cohesion", "points": 10, "check": "When placed directly alongside the original app's King Kong grid, the entire sheet matches 1:1 as one cohesive commercial icon pack." }
+  ],
+  "independent_blind_critic_protocol": {
+    "critic_a_role": "Independent Blind Visual & Craft Critic (Zero Context)",
+    "critic_b_role": "Independent Blind Composition, Silhouette & Commercial Fit Critic (Zero Context)",
+    "allowed_inputs_to_critic": [
+      "Absolute file path to Original Reference Image",
+      "Absolute file path to Native Full-Resolution Generated Candidate Image",
+      "Target industry name ONLY"
+    ],
+    "forbidden_inputs_to_critic": [
+      "Previous rounds or iteration history",
+      "Style DNA JSON or prompt text",
+      "Author's self-assessment or claims of improvement",
+      "Critic A's output (when invoking Critic B)"
+    ],
+    "mandatory_verdict_format": {
+      "style_match_percent": "0 to 100 integer (sum of objective 10-item checklist)",
+      "checklist_scores": "object mapping C01..C10 to 0-10 integer scores",
+      "passed_100_percent": "boolean (true ONLY if style_match_percent === 100)",
+      "critical_discrepancies": "Concrete pixel-level flaws for any criterion scoring < 10",
+      "exact_json_patch_recommendations": "Surgical patches targeting dim0..dim8 / subject_slot",
+      "flexible_form_suggestions": "Optional alternative icon subjects/forms within the target industry if a shape clashes with reference rhythm"
+    }
+  }
+}

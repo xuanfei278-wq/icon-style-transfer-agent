@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KingKong Style DNA v4.1 (Structural Anatomy + 8-Dimension Engineering Spec)",
+  "description": "Strict structural-anatomy (dim0) + 8-dimension decoupled UI icon style DNA schema designed to lock spatial composition, prevent 3D paradigm drift, perspective distortion, and source-object leakage during cross-domain icon generation.",
+  "type": "object",
+  "required": [
+    "meta",
+    "dim0_structural_anatomy",
+    "dim1_rendering_paradigm",
+    "dim2_projection_and_perspective",
+    "dim3_surface_and_edge_craft",
+    "dim4_lighting_and_gradient_budget",
+    "dim5_geometric_form_grammar",
+    "dim6_color_architecture",
+    "dim7_canvas_and_container_spec",
+    "dim8_guardrails_and_anti_leakage",
+    "subject_slot"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["id", "version", "name_en", "name_zh", "source_domain_detected", "target_test_domain"],
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": "string" },
+        "name_en": { "type": "string" },
+        "name_zh": { "type": "string" },
+        "source_domain_detected": { "type": "string" },
+        "target_test_domain": { "type": "string" },
+        "calibration_status": { "type": "string", "enum": ["DRAFT", "ITERATING", "PASS", "BEST_OF_5"] },
+        "max_autonomous_rounds": { "type": "integer", "const": 5 },
+        "verified_score": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "dim0_structural_anatomy": {
+      "type": "object",
+      "description": "Dissects the exact spatial skeleton of the reference icon (layer hierarchy, backdrop width/opacity, hero breakout ratio, grounding baseline, companion balance) BEFORE surface styling.",
+      "required": ["skeleton_type", "layer_1_rear_backdrop", "layer_2_foreground_hero", "layer_3_companion_balance", "grounding_baseline_rule"],
+      "properties": {
+        "skeleton_type": { "type": "string" },
+        "layer_1_rear_backdrop": { "type": "string" },
+        "layer_2_foreground_hero": { "type": "string" },
+        "layer_3_companion_balance": { "type": "string" },
+        "grounding_baseline_rule": { "type": "string" }
+      }
+    },
+    "dim1_rendering_paradigm": {
+      "type": "object",
+      "description": "Locks the exact rendering tier on the 2D-to-3D UI spectrum and explicitly bans adjacent paradigms to prevent accidental drift into fake inflated 3D.",
+      "required": ["spectrum_level", "tool_signature", "allowed_rendering_style", "forbidden_neighbor_paradigms"],
+      "properties": {
+        "spectrum_level": {
+          "type": "string",
+          "enum": [
+            "L1_pure_flat_2d",
+            "L2_flat_vector_subtle_gradient",
+            "L3_ortho_25d_vector_extrusion",
+            "L4_soft_25d_molded_relief",
+            "L5_stylized_3d_clay_or_matte_plastic",
+            "L6_glossy_3d_glass_porcelain_or_metal"
+          ]
+        },
+        "tool_signature": { "type": "string", "description": "Visual craft origin, e.g. 'Figma / Adobe Illustrator clean vector gradient illustration' vs 'Cinema4D Octane soft clay render'" },
+        "allowed_rendering_style": { "type": "string" },
+        "forbidden_neighbor_paradigms": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 3
+        }
+      }
+    },
+    "dim2_projection_and_perspective": {
+      "type": "object",
+      "description": "Hard lock on camera projection, front-face planarity, and exact depth construction method.",
+      "required": ["projection_type", "front_face_planarity", "depth_construction_method", "baseline_alignment", "forbidden_perspective_errors"],
+      "properties": {
+        "projection_type": {
+          "type": "string",
+          "enum": [
+            "strict_orthographic_front_0deg",
+            "front_with_slight_top_10_15deg",
+            "isometric_30_45deg",
+            "three_quarter_angled_3d"
+          ]
+        },
+        "front_face_planarity": {
+          "type": "string",
+          "enum": [
+            "strictly_flat_planar_parallel_to_screen",
+            "mostly_flat_with_subtle_edge_bevel",
+            "gently_domed_or_molded",
+            "full_sculpted_3d_volume"
+          ]
+        },
+        "depth_construction_method": { "type": "string", "description": "Exact geometric recipe for depth, e.g., 'single clean darker flat side-extrusion band on right flank only (8-12% width), zero 3D rounded bevel puffiness'" },
+        "baseline_alignment": { "type": "string", "description": "e.g. 'strictly horizontal flat bottom baseline, upright vertical axis'" },
+        "forbidden_perspective_errors": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 3
+        }
+      }
+    },
+    "dim3_surface_and_edge_craft": {
+      "type": "object",
+      "description": "Defines surface finish, vector vs soft edge sharpness, stroke rules, and translucency.",
+      "required": ["surface_finish", "edge_sharpness", "stroke_and_outline", "translucency_or_glass"],
+      "properties": {
+        "surface_finish": { "type": "string" },
+        "edge_sharpness": {
+          "type": "string",
+          "enum": [
+            "razor_crisp_vector_cut",
+            "crisp_clean_anti_aliased_edge",
+            "soft_3d_feathered_falloff"
+          ]
+        },
+        "stroke_and_outline": { "type": "string" },
+        "translucency_or_glass": { "type": "string" }
+      }
+    },
+    "dim4_lighting_and_gradient_budget": {
+      "type": "object",
+      "description": "Strict quantitative budget for gradients, specular highlights, internal ambient occlusion, and ground cast shadows.",
+      "required": ["light_direction", "gradient_type", "gradient_contrast_level", "specular_highlights", "internal_ambient_occlusion", "ground_cast_shadow"],
+      "properties": {
+        "light_direction": { "type": "string" },
+        "gradient_type": { "type": "string" },
+        "gradient_contrast_level": {
+          "type": "string",
+          "enum": ["none_flat_fill", "subtle_restrained", "medium_vibrant", "high_dramatic_3d"]
+        },
+        "specular_highlights": { "type": "string" },
+        "internal_ambient_occlusion": {
+          "type": "string",
+          "enum": ["strictly_none", "hairline_minimal_contact_only", "soft_25d_pocket", "rich_3d_ao"]
+        },
+        "ground_cast_shadow": {
+          "type": "string",
+          "enum": ["strictly_none_shadowless_canvas", "subtle_tight_contact_oval", "soft_diffused_floor_shadow"]
+        }
+      }
+    },
+    "dim5_geometric_form_grammar": {
+      "type": "object",
+      "description": "Locks shape language and primitive vocabulary ONLY — strictly NEVER locks source object identity.",
+      "required": ["silhouette_ratio", "corner_radius_language", "part_simplification_budget", "sub_element_primitives", "detail_floor_88px"],
+      "properties": {
+        "silhouette_ratio": { "type": "string" },
+        "corner_radius_language": { "type": "string" },
+        "part_simplification_budget": { "type": "string" },
+        "sub_element_primitives": { "type": "string", "description": "How small interior parts are drawn: e.g., 'flat circles, small rounded pills, clean straight bars, minimal geometric cut-outs'" },
+        "detail_floor_88px": { "type": "string" }
+      }
+    },
+    "dim6_color_architecture": {
+      "type": "object",
+      "description": "Color harmony, exact tri-stop gradient swatches (highlight -> shadow -> extrusion), white temperature calibration, and cross-domain hue policy.",
+      "required": ["palette_tone", "tri_stop_swatches", "neutral_white_calibration", "colors_per_icon_budget", "allow_domain_hue_adaptation"],
+      "properties": {
+        "palette_tone": { "type": "string" },
+        "tri_stop_swatches": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["front_light", "front_dark", "side_extrusion"],
+            "properties": {
+              "front_light": { "type": "string" },
+              "front_dark": { "type": "string" },
+              "side_extrusion": { "type": "string" }
+            }
+          }
+        },
+        "neutral_white_calibration": { "type": "string" },
+        "colors_per_icon_budget": { "type": "string" },
+        "allow_domain_hue_adaptation": { "type": "boolean" }
+      }
+    },
+    "dim7_canvas_and_container_spec": {
+      "type": "object",
+      "description": "Hard lock on full-grid layout parity (exact rows x cols count, aspect ratio, spacing) and function-label typography matching the reference image 1:1.",
+      "required": ["grid_rows", "grid_cols", "total_icon_count", "canvas_aspect_ratio", "container_type", "canvas_occupancy", "background_spec", "visual_alignment", "label_spec"],
+      "properties": {
+        "grid_rows": { "type": "integer", "minimum": 1, "description": "Exact number of icon rows matching the original reference image." },
+        "grid_cols": { "type": "integer", "minimum": 1, "description": "Exact number of icon columns matching the original reference image." },
+        "total_icon_count": { "type": "integer", "minimum": 1, "description": "Must equal grid_rows * grid_cols and strictly match the original reference icon count." },
+        "canvas_aspect_ratio": { "type": "string", "description": "Canvas aspect ratio matching the reference layout, e.g. '16:9', '2:1', '3:2', or '1:1'." },
+        "container_type": { "type": "string" },
+        "canvas_occupancy": { "type": "string" },
+        "background_spec": { "type": "string" },
+        "visual_alignment": { "type": "string" },
+        "label_spec": {
+          "type": "object",
+          "required": ["has_labels", "copy_rule"],
+          "properties": {
+            "has_labels": { "type": "boolean", "description": "true if the reference displays function titles below icons; false if label-free." },
+            "copy_rule": { "type": "string", "description": "MUST be 100% newly written target-industry function names matching each new icon's meaning (0% reuse of original reference label wording); only typography layout/spacing/length-rhythm mirrors the reference." },
+            "label_language": { "type": "string", "description": "e.g. 'Simplified Chinese' matching reference typography language." },
+            "font_style": { "type": "string", "description": "e.g. 'clean medium sans-serif (PingFang SC / Source Han Sans), dark charcoal #222222, centered below each icon with exact reference spacing and concise 2-4 char length rhythm'." },
+            "rendering_mode": { "type": "string", "enum": ["native_ai_text_if_crisp", "programmatic_crisp_overlay_fallback"], "description": "Ensure 0% garbled/misspelled characters." }
+          }
+        }
+      }
+    },
+    "dim8_guardrails_and_anti_leakage": {
+      "type": "object",
+      "required": ["source_object_blacklist", "watermark_and_garbled_text_ban", "negative_prompt_compiled"],
+      "properties": {
+        "source_object_blacklist": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "watermark_and_garbled_text_ban": { "type": "string", "description": "Zero watermarks, zero stray decorative text inside icons, and zero garbled/misspelled characters in function labels." },
+        "negative_prompt_compiled": { "type": "string" }
+      }
+    },
+    "subject_slot": {
+      "type": "object",
+      "description": "Dynamic Function-to-Form (功能 -> 形) atomic mapping table. Strictly decomposes each business function into 1 primary geometric form + at most 1 secondary form (A or A + B) to keep silhouettes ultra-clean at 88x88px. MUST change completely per target industry.",
+      "required": ["rule", "target_domain", "form_mapping_table"],
+      "properties": {
+        "rule": { "type": "string" },
+        "target_domain": { "type": "string" },
+        "form_mapping_table": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["index", "function_zh", "form_formula_zh", "primary_form_en"],
+            "properties": {
+              "index": { "type": "integer", "minimum": 1 },
+              "function_zh": { "type": "string", "description": "Business feature label, e.g. '宠物医疗'" },
+              "form_formula_zh": { "type": "string", "description": "Atomic 1-2 visual shape formula (A or A + B), e.g. '爪印 + 十字'" },
+              "primary_form_en": { "type": "string", "description": "Main concrete geometric object in English, e.g. 'paw print'" },
+              "secondary_form_en": { "type": "string", "description": "Optional single secondary geometric accent in English (omit or empty if single-form), e.g. 'medical cross'" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
