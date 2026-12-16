@@ -18,7 +18,8 @@
 - **解放「形」（Subject Slot）**：严禁锁死原图物件！目标行业的图标造型必须根据所选业务重新构思，并通过跨行业测试证明这套 JSON 具备真正的**风格迁移泛化能力**。
 - **AI 自主迭代闭环**：不是一次出图交差，而是让 AI 自己执行「解析 → 跨行业生图 → 独立盲审找茬 → 同对话打 JSON Diff 补丁 → 收敛交付」，把“抽卡碰运气”变成可控的工程化自校准流程。
 - **语言分工原则**：
-  - **AI 内部解析、JSON 风格基因、JSON Diff 补丁、生图提示词**：全部使用**精准工程英文**，对 Gemini 等海外视觉模型理解更准、控制更细；
+  - **风格工程字段（`dim0`–`dim8`、`primary_form_en` / `secondary_form_en`、JSON Diff 补丁与负向护栏）**：严格使用**精准工程英文**，对 Gemini / GPT 等视觉大模型理解更准、控制更细；
+  - **界面展示文案字段（`label_display_text`）**：仅当原图带图标下方文字标签（`label_spec.has_labels: true`）时，按目标 App 界面语言填写（如简体中文或英文）；Schema 中的 `name_zh` / `function_zh` / `form_formula_zh` 均为**可选教学备注字段**，纯英文生图调用时可省略；
   - **面向设计师/学员的交互说明、工作总结、教学文档**：默认使用**简体中文**。
 - **产品形态定位（用法 C）**：既内置经过验证的**精选风格 JSON 库**（带完整反翻车约束词，拿来即用），也提供 **Master Prompt + 轻量项目快速部署能力**，让设计师或学员随时上传新参考图自主迭代提炼专属风格 JSON。
 
@@ -68,7 +69,26 @@ flowchart TD
 
 ---
 
-## 三、全面注意事项与避坑清单（5 大类）
+## 三、`dim0` 空间骨架 + 8 大视觉维度具体约束明细表（与 Schema 字段 100% 一致）
+
+所有字段均定义在 [`schema/style-dna-v2.schema.json`](./schema/style-dna-v2.schema.json) 中，盲审模板与 JSON Diff 补丁严格复用同一套规范字段名：
+
+| 维度字段名（Canonical Key） | 中文含义 | 核心必填约束字段与具体控制内容 | 防翻车作用 |
+| :--- | :--- | :--- | :--- |
+| **`dim0_structural_anatomy`** | **第 0 维：空间结构解剖** | `skeleton_type`、`layer_1_rear_backdrop`、`layer_2_foreground_hero`、`layer_3_companion_balance`、`grounding_baseline_rule` | 锁死单图标层数、背板占比/破边节奏、副物件配重与底部齐平接地 |
+| **`dim1_rendering_paradigm`** | **第 1 维：渲染范式定档** | `spectrum_level`（6 档枚举：`L1_pure_flat_2d` ～ `L6_glossy_3d_glass_porcelain_or_metal`）、`tool_signature`、`allowed_rendering_style`、`forbidden_neighbor_paradigms`（至少禁 3 个相邻流派） | 防止平面/轻 2.5D 被模型擅自“充气”成 C4D 假 3D 或油腻塑料风 |
+| **`dim2_projection_and_perspective`** | **第 2 维：投影与透视锁死** | `projection_type`（`strict_orthographic_front_0deg` / `front_with_slight_top_10_15deg` / `isometric_30_45deg` / `three_quarter_angled_3d`）、`front_face_planarity`、`depth_construction_method`、`baseline_alignment`、`forbidden_perspective_errors` | 锁死正面平整度与单侧挤出厚度，一票否决局部 45° 斜角穿帮 |
+| **`dim3_surface_and_edge_craft`** | **第 3 维：材质表面与边缘工艺** | `surface_finish`（磨砂/颗粒/奶釉/缎面金属等）、`edge_sharpness`（`razor_crisp_vector_cut` / `crisp_clean_anti_aliased_edge` / `soft_3d_feathered_falloff`）、`stroke_and_outline`（如 `0px lineless`）、`translucency_or_glass` | 防止乱加黑描边、表面起脏噪点或出现不该有的反光玻璃材质 |
+| **`dim4_lighting_and_gradient_budget`** | **第 4 维：光照与阴影预算** | `light_direction`、`gradient_type`、`gradient_contrast_level`（4 档）、`specular_highlights`、`internal_ambient_occlusion`（4 档）、`ground_cast_shadow`（3 档） | 精确控制主光方向、高光柔度、内凹 AO 与贴地投影，防止白底乱飘脏灰影 |
+| **`dim5_geometric_form_grammar`** | **第 5 维：几何简化与 48px 可读性** | `silhouette_ratio`、`corner_radius_language`、`part_simplification_budget`、`sub_element_primitives`、`detail_floor_48px`（48pt / 96px@2x 下限） | 只锁几何语言绝不锁物品；强制大块面减法，杜绝细丝/密纹缩图糊片 |
+| **`dim6_color_architecture`** | **第 6 维：色彩体系与明度架构** | `palette_tone`、`tri_stop_swatches`（每组色相精确到 `front_light` / `front_dark` / `side_extrusion` 三阶色值）、`neutral_white_calibration`、`colors_per_icon_budget`、`allow_domain_hue_adaptation` | 锁定高明度区间与暗部下限，防止死黑块破坏氛围，支持按需自由换色 |
+| **`dim7_canvas_and_container_spec`** | **第 7 维：画布排版、数量与标签规范** | `grid_rows`、`grid_cols`、`total_icon_count`、`canvas_aspect_ratio`、`container_type`、`canvas_occupancy`、`background_spec`、`visual_alignment`、`label_spec`（`has_labels` + `copy_rule` + `font_style` + `rendering_mode`） | 强制 1:1 镜像原图行列数、图标总数与标签排版样式，功能文案 100% 按新行业重写 |
+| **`dim8_guardrails_and_anti_leakage`** | **第 8 维：反泄露与负向护栏** | `source_object_blacklist`（逐一穷举原图所有物件与源文案）、`watermark_and_garbled_text_ban`、`negative_prompt_compiled` | 彻底阻断源行业物件串味、水印及错别字乱码 |
+| **`subject_slot`** | **动态业务造型槽位（随行业替换）** | `rule`、`target_domain`、`form_mapping_table[]`（必填 `index`、`function_en`、`primary_form_en`；可选 `secondary_form_en`、`label_display_text` 及教学备注 `function_zh`、`form_formula_zh`） | 真正实现“神形解耦”，换行业只需替换此槽位即可迁移风格 |
+
+---
+
+## 四、全面注意事项与避坑清单（5 大类）
 
 ### 1. 结构解剖、排版数量与功能名称注意事项
 - **排版、图标数量与功能名称必须与原图 1:1 对齐**：
@@ -112,7 +132,7 @@ flowchart TD
 
 ---
 
-## 四、项目目录预留结构（案例库留空，待后续指定收录）
+## 五、项目目录预留结构（案例库留空，待后续指定收录）
 
 本仓库基础规范与核心文件一览：
 - 协议规范（v4.1）：[`SKILL.md`](./SKILL.md)

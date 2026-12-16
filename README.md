@@ -35,7 +35,26 @@ flowchart LR
 
 ---
 
-## 三、目录结构
+## 三、`dim0` + 8 大视觉维度约束总览
+
+所有风格 JSON 严格遵循 [`schema/style-dna-v2.schema.json`](./schema/style-dna-v2.schema.json) 的 **10 个规范顶级键**（盲审模板与补丁模板字段名 100% 同步）：
+
+1. **`dim0_structural_anatomy`（空间骨架）**：层数结构、局部背板比例、破边幅度和底部齐平接地规则；
+2. **`dim1_rendering_paradigm`（渲染范式）**：锁定 `L1`–`L6` 精确档位并明文禁用至少 3 个相邻流派（防漂移成假 3D）；
+3. **`dim2_projection_and_perspective`（投影透视）**：锁定正交/微仰/等轴视角、正面平整度与挤出厚度做法（禁用局部 45° 歪斜）；
+4. **`dim3_surface_and_edge_craft`（材质边缘）**：锁定哑光/颗粒/缎面质感、边缘锐度、`0px` 无描边规则与半透明控制；
+5. **`dim4_lighting_and_gradient_budget`（光影预算）**：锁定主光方向、渐变对比档位、高光、内部 AO 与地面接触影；
+6. **`dim5_geometric_form_grammar`（几何与 48px 下限）**：锁定圆角语言、零件简化预算与 `detail_floor_48px`（确保 48×48px 移动端不糊）；
+7. **`dim6_color_architecture`（色彩架构）**：锁定调性、三阶渐变色卡（亮面/暗面/侧厚）、白平衡与跨行业自由换色策略；
+8. **`dim7_canvas_and_container_spec`（画布排版与标签）**：硬锁 `grid_rows`、`grid_cols`、`total_icon_count`、`canvas_aspect_ratio` 与 `label_spec`（排版对齐原图、文案 100% 重写）；
+9. **`dim8_guardrails_and_anti_leakage`（反泄露护栏）**：`source_object_blacklist` 穷举原图物件黑名单 + 禁止水印与错字乱码；
+10. **`subject_slot`（动态业务造型槽）**：随目标行业自由替换的 `A` / `A + B` 原子化造型表（英文造型字段必填，中文教学备注可选）。
+
+> 更细的字段枚举与避坑细则见 [`PLAYBOOK.md`](./PLAYBOOK.md)。
+
+---
+
+## 四、目录结构
 
 ```text
 icon-style-transfer-agent/
@@ -55,10 +74,10 @@ icon-style-transfer-agent/
 
 ---
 
-## 四、关键规则速查
+## 五、关键规则速查
 
 - **排版、数量与标签样式 1:1 对齐原图（功能文案按新行业全量重写）**：原图是几行几列、几枚图标、是否带下方功能标签，产出图必须严格 1:1 镜像其**网格排版与文字排版样式**（绝不把 8 枚/10 枚缩水成 4 枚）；下方**功能文案则完全根据目标行业各图标的实际功能自主重写**（0% 照搬原图功能词），保证与原图并排对比时版式与体量完全一致、业务语义彻底切换。
-- **语言规范**：AI 内部 JSON、结构解析、Diff 补丁与负向护栏一律使用精准工程英文；面向用户的总结、表格与文档默认简体中文。
+- **语言规范**：风格工程字段（`dim0`–`dim8`、`primary_form_en`、`secondary_form_en`、Diff 补丁与护栏）一律使用精准工程英文；仅图标下方展示文案 `label_display_text` 按目标 App 界面语言填写；中文教学字段（`*_zh`）为可选备注。
 - **跨行业验证**：提炼风格 JSON 时，测试方向必须与原参考图行业不同，以此验证提示词的跨行业迁移泛化力。
 - **同线程增量迭代**：同一套图标严禁每轮新开对话抽卡；最多迭代 **5 次**（`max_autonomous_rounds: 5`），提前双盲审过线即停，满 5 轮自动择优 `BEST_OF_5` 交付。
 - **详细避坑手册**：请完整阅读 [`PLAYBOOK.md`](./PLAYBOOK.md)（涵盖结构解剖、排版数量与功能名对齐、同对话像素惯性、换形原则、画风防漂移与盲审防钟摆 5 大类注意事项）。

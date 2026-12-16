@@ -19,12 +19,12 @@
   "properties": {
     "meta": {
       "type": "object",
-      "required": ["id", "version", "name_en", "name_zh", "source_domain_detected", "target_test_domain"],
+      "required": ["id", "version", "name_en", "source_domain_detected", "target_test_domain"],
       "properties": {
         "id": { "type": "string" },
         "version": { "type": "string" },
         "name_en": { "type": "string" },
-        "name_zh": { "type": "string" },
+        "name_zh": { "type": "string", "description": "Optional Chinese display name for human teaching catalogs (omit in pure-English prompt payloads if desired)." },
         "source_domain_detected": { "type": "string" },
         "target_test_domain": { "type": "string" },
         "calibration_status": { "type": "string", "enum": ["DRAFT", "ITERATING", "PASS", "BEST_OF_5"] },
@@ -144,13 +144,13 @@
     "dim5_geometric_form_grammar": {
       "type": "object",
       "description": "Locks shape language and primitive vocabulary ONLY — strictly NEVER locks source object identity.",
-      "required": ["silhouette_ratio", "corner_radius_language", "part_simplification_budget", "sub_element_primitives", "detail_floor_88px"],
+      "required": ["silhouette_ratio", "corner_radius_language", "part_simplification_budget", "sub_element_primitives", "detail_floor_48px"],
       "properties": {
         "silhouette_ratio": { "type": "string" },
         "corner_radius_language": { "type": "string" },
         "part_simplification_budget": { "type": "string" },
         "sub_element_primitives": { "type": "string", "description": "How small interior parts are drawn: e.g., 'flat circles, small rounded pills, clean straight bars, minimal geometric cut-outs'" },
-        "detail_floor_88px": { "type": "string" }
+        "detail_floor_48px": { "type": "string", "description": "Minimum readable element size and simplification budget so every icon stays crisp at 48x48px (48pt / 96px@2x) mobile King Kong size." }
       }
     },
     "dim6_color_architecture": {
@@ -217,7 +217,7 @@
     },
     "subject_slot": {
       "type": "object",
-      "description": "Dynamic Function-to-Form (功能 -> 形) atomic mapping table. Strictly decomposes each business function into 1 primary geometric form + at most 1 secondary form (A or A + B) to keep silhouettes ultra-clean at 88x88px. MUST change completely per target industry.",
+      "description": "Dynamic Function-to-Form atomic mapping table. Strictly decomposes each business function into 1 primary geometric form + at most 1 secondary form (A or A + B) to keep silhouettes ultra-clean at 48x48px. MUST change completely per target industry. Engineering descriptions stay strictly in English; optional *_zh fields are for human teaching catalogs; label_display_text holds the actual rendered UI label when label_spec.has_labels is true.",
       "required": ["rule", "target_domain", "form_mapping_table"],
       "properties": {
         "rule": { "type": "string" },
@@ -227,13 +227,15 @@
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["index", "function_zh", "form_formula_zh", "primary_form_en"],
+            "required": ["index", "function_en", "primary_form_en"],
             "properties": {
               "index": { "type": "integer", "minimum": 1 },
-              "function_zh": { "type": "string", "description": "Business feature label, e.g. '宠物医疗'" },
-              "form_formula_zh": { "type": "string", "description": "Atomic 1-2 visual shape formula (A or A + B), e.g. '爪印 + 十字'" },
+              "function_en": { "type": "string", "description": "Business feature name in English, e.g. 'Pet Medical Care'" },
               "primary_form_en": { "type": "string", "description": "Main concrete geometric object in English, e.g. 'paw print'" },
-              "secondary_form_en": { "type": "string", "description": "Optional single secondary geometric accent in English (omit or empty if single-form), e.g. 'medical cross'" }
+              "secondary_form_en": { "type": "string", "description": "Optional single secondary geometric accent in English (omit or empty if single-form), e.g. 'medical cross'" },
+              "label_display_text": { "type": "string", "description": "Exact UI label text rendered beneath this icon in the target display language (e.g. Simplified Chinese or English) when dim7.label_spec.has_labels is true; omit when label-free." },
+              "function_zh": { "type": "string", "description": "Optional Chinese teaching annotation for the business feature." },
+              "form_formula_zh": { "type": "string", "description": "Optional Chinese teaching annotation of the A or A + B formula." }
             }
           }
         }

@@ -50,7 +50,7 @@ Return ONLY valid JSON:
   "critical_discrepancies": ["List concrete flaws ONLY for criteria scoring < 10"],
   "exact_json_patch_recommendations": [
     {
-      "target_dimension": "dim0_structural_anatomy | dim1_rendering_paradigm | dim2_projection_and_perspective | dim3_color_and_luminance | dim5_subjects_function_to_form",
+      "target_dimension": "dim0_structural_anatomy | dim1_rendering_paradigm | dim2_projection_and_perspective | dim3_surface_and_edge_craft | dim4_lighting_and_gradient_budget | dim5_geometric_form_grammar | dim6_color_architecture | dim7_canvas_and_container_spec | dim8_guardrails_and_anti_leakage | subject_slot",
       "surgical_fix": "..."
     }
   ],

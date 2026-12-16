@@ -6,8 +6,9 @@ description: icon风格迁移智能体 — Autonomous structural-anatomy (dim0) 
 # icon风格迁移智能体｜Icon Style Transfer Agent (v4.1 Protocol)
 
 ## Language Policy
-- **ALL internal analysis, `dim0_structural_anatomy`, 8-dimension Style DNA JSON fields, JSON Diff patches, and image-generation prompts MUST be written strictly in precise technical English**.
-- **User-facing summaries, reports, and teaching explanations** automatically match the user's conversation language (default: Simplified Chinese).
+- **Visual engineering & Style DNA fields (`dim0`–`dim8`, `primary_form_en`, `secondary_form_en`, JSON Diff instructions, and negative guardrails)**: MUST be written strictly in **precise technical English** for maximum visual-model fidelity.
+- **Target UI display text (`label_display_text`)**: Uses the target app's display language (e.g. Simplified Chinese or English) ONLY when `dim7_canvas_and_container_spec.label_spec.has_labels` is `true`; optional `*_zh` fields are for human teaching catalogs only and can be omitted from raw generation payloads.
+- **User-facing summaries, reports, and teaching explanations**: Automatically match the user's conversation language (default: Simplified Chinese).
 
 ## Core Iron Laws
 1. **Mandatory Structural Anatomy & Layout Parity First (`dim0_structural_anatomy`)**: Before extracting surface style, dissect BOTH the single-icon spatial skeleton (layer hierarchy, foreground-to-backdrop spatial ratio, silhouette breakout zones, bottom baseline geometry, companion prop placement) AND the **exact full-grid layout parity** (`rows × cols`, total icon count `N`, canvas aspect ratio, inter-icon spacing, AND function-label presence/typography).

@@ -47,7 +47,7 @@
       "checklist_scores": "object mapping C01..C10 to 0-10 integer scores",
       "passed_100_percent": "boolean (true ONLY if style_match_percent === 100)",
       "critical_discrepancies": "Concrete pixel-level flaws for any criterion scoring < 10",
-      "exact_json_patch_recommendations": "Surgical patches targeting dim0..dim8 / subject_slot",
+      "exact_json_patch_recommendations": "Surgical patches targeting exact schema keys: dim0_structural_anatomy, dim1_rendering_paradigm, dim2_projection_and_perspective, dim3_surface_and_edge_craft, dim4_lighting_and_gradient_budget, dim5_geometric_form_grammar, dim6_color_architecture, dim7_canvas_and_container_spec, dim8_guardrails_and_anti_leakage, or subject_slot",
       "flexible_form_suggestions": "Optional alternative icon subjects/forms within the target industry if a shape clashes with reference rhythm"
     }
   }
