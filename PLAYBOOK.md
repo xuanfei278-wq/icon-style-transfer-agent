@@ -1,4 +1,4 @@
-# 金刚区 AI 风格迁移自迭代：核心思路、标准流程与全面注意事项
+# icon风格迁移智能体：核心思路、标准流程与全面注意事项
 
 > [!IMPORTANT]
 > 本手册为**纯方法论与工程规范定稿版**，不含具体实测案例。后续只有经您明确确认收录的测试案例，才会作为精选预设写入项目案例库。
@@ -123,7 +123,7 @@ flowchart TD
 后续扩展完整开源项目时，预留如下结构（`presets/` 与 `cases/` 仅收录您明确确认的正式案例）：
 
 ```text
-kingkong-style-calibrator/
+icon-style-transfer-agent/
 ├── README.md                      # 项目说明、使用方式（直接用 / Master Prompt 自迭代部署）
 ├── SKILL.md                       # AI 自迭代核心协议（v4.1，最多 5 轮上限）
 ├── PLAYBOOK.md                    # 核心思路、标准流程与 5 大类避坑注意事项

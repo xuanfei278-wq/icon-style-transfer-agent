@@ -1,9 +1,9 @@
 ---
-name: kingkong-style-calibrator
-description: Autonomous structural-anatomy (dim0) + 8-dimension Style DNA extraction, reference-anchored same-thread incremental JSON Diff calibration (capped at 5 rounds max), native full-res image extraction, and Dual Sequential Zero-Context Independent Blind-Critic verification with anti-oscillation guard.
+name: icon-style-transfer-agent
+description: icon风格迁移智能体 — Autonomous structural-anatomy (dim0) + 8-dimension Style DNA extraction, reference-anchored same-thread incremental JSON Diff calibration (capped at 5 rounds max), native full-res image extraction, and Dual Sequential Zero-Context Independent Blind-Critic verification with anti-oscillation guard.
 ---
 
-# KingKong Cross-Domain Style Self-Calibrator (v4.1 Protocol)
+# icon风格迁移智能体｜Icon Style Transfer Agent (v4.1 Protocol)
 
 ## Language Policy
 - **ALL internal analysis, `dim0_structural_anatomy`, 8-dimension Style DNA JSON fields, JSON Diff patches, and image-generation prompts MUST be written strictly in precise technical English**.

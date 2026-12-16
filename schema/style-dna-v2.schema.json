@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "KingKong Style DNA v4.1 (Structural Anatomy + 8-Dimension Engineering Spec)",
+  "title": "Icon Style Transfer Agent — Style DNA v4.1 (Structural Anatomy + 8-Dimension Engineering Spec)",
   "description": "Strict structural-anatomy (dim0) + 8-dimension decoupled UI icon style DNA schema designed to lock spatial composition, prevent 3D paradigm drift, perspective distortion, and source-object leakage during cross-domain icon generation.",
   "type": "object",
   "required": [

@@ -1,4 +1,4 @@
-# KingKong Style Calibrator｜金刚区图标 AI 跨行业风格迁移与自校准引擎（v4.1）
+# icon风格迁移智能体｜Icon Style Transfer Agent（v4.1）
 
 一套面向 **UI 设计师与 UI 教培场景**的**结构化英文 JSON 提示词 + AI 自主闭环校准协议**，专门解决“别人提示词出图很精致，自己换个业务一生成就翻车”的核心痛点。
 
@@ -38,7 +38,7 @@ flowchart LR
 ## 三、目录结构
 
 ```text
-kingkong-style-calibrator/
+icon-style-transfer-agent/
 ├── README.md                      # 项目总览与快速上手指南
 ├── SKILL.md                       # AI 自主校准协议主规范（v4.1，最多 5 轮上限）
 ├── PLAYBOOK.md                    # 核心思路、7 步标准流程与 5 大类避坑注意事项
